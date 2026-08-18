@@ -136,6 +136,18 @@ function updateUI(status) {
     }
 }
 
+// Helper to update the slider UI
+function updateSliderUI(size) {
+    const levels = ["20%", "40%", "60%", "80%", "100%", "120%", "140%", "160%", "180%", "200%"];
+    let idx = levels.indexOf(size);
+    if (idx === -1) idx = 4; // default to 100%
+    
+    const slider = document.getElementById("fontSizeSlider");
+    const badge = document.getElementById("fontSizeVal");
+    if (slider) slider.value = idx;
+    if (badge) badge.textContent = levels[idx];
+}
+
 // Check reading status on popup open
 document.addEventListener("DOMContentLoaded", function () {
     sendMessage("getStatus", function (response) {
@@ -144,11 +156,17 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Load selected font
     if (chrome.storage && chrome.storage.sync) {
-        chrome.storage.sync.get(["selectedFont"], function (items) {
+        chrome.storage.sync.get(["selectedFont", "fontSize", "largeFont"], function (items) {
             if (items && items.selectedFont) {
                 const fontSelect = document.getElementById("fontSelect");
                 if (fontSelect) fontSelect.value = items.selectedFont;
             }
+            
+            let size = items ? items.fontSize : null;
+            if (!size && items) {
+                size = items.largeFont ? "120%" : "100%";
+            }
+            updateSliderUI(size || "100%");
         });
     }
 });
@@ -184,16 +202,90 @@ if (fontSelect) {
     };
 }
 
+// Font Size Slider Input
+const fontSizeSlider = document.getElementById("fontSizeSlider");
+if (fontSizeSlider) {
+    fontSizeSlider.oninput = function () {
+        const levels = ["20%", "40%", "60%", "80%", "100%", "120%", "140%", "160%", "180%", "200%"];
+        const size = levels[this.value];
+        const badge = document.getElementById("fontSizeVal");
+        if (badge) badge.textContent = size;
+
+        chrome.tabs.query(
+            { active: true, currentWindow: true },
+            function (tabs) {
+                if (!tabs || tabs.length === 0) return;
+                chrome.tabs.sendMessage(
+                    tabs[0].id,
+                    { action: "setFontSize", fontSize: size },
+                    function (response) {
+                        if (chrome.runtime.lastError) {
+                            console.log("setFontSize target unavailable:", chrome.runtime.lastError.message);
+                        }
+                    }
+                );
+            }
+        );
+
+        if (chrome.storage && chrome.storage.sync) {
+            chrome.storage.sync.set({ 
+                fontSize: size,
+                largeFont: size !== "100%" && size !== "80%" && size !== "60%" && size !== "40%" && size !== "20%"
+            });
+        }
+    };
+}
+
 // Increase Font
 document.getElementById("increaseFont").onclick = function () {
     console.log("Increase Font clicked");
-    sendMessage("increaseFont");
+    chrome.tabs.query(
+        { active: true, currentWindow: true },
+        function (tabs) {
+            if (!tabs || tabs.length === 0) return;
+            chrome.tabs.sendMessage(
+                tabs[0].id,
+                { action: "increaseFont" },
+                function (response) {
+                    if (response && response.fontSize) {
+                        updateSliderUI(response.fontSize);
+                        if (chrome.storage && chrome.storage.sync) {
+                            chrome.storage.sync.set({ 
+                                fontSize: response.fontSize,
+                                largeFont: response.fontSize !== "100%" && response.fontSize !== "80%" && response.fontSize !== "60%" && response.fontSize !== "40%" && response.fontSize !== "20%"
+                            });
+                        }
+                    }
+                }
+            );
+        }
+    );
 };
 
 // Decrease Font
 document.getElementById("decreaseFont").onclick = function () {
     console.log("Decrease Font clicked");
-    sendMessage("decreaseFont");
+    chrome.tabs.query(
+        { active: true, currentWindow: true },
+        function (tabs) {
+            if (!tabs || tabs.length === 0) return;
+            chrome.tabs.sendMessage(
+                tabs[0].id,
+                { action: "decreaseFont" },
+                function (response) {
+                    if (response && response.fontSize) {
+                        updateSliderUI(response.fontSize);
+                        if (chrome.storage && chrome.storage.sync) {
+                            chrome.storage.sync.set({ 
+                                fontSize: response.fontSize,
+                                largeFont: response.fontSize !== "100%" && response.fontSize !== "80%" && response.fontSize !== "60%" && response.fontSize !== "40%" && response.fontSize !== "20%"
+                            });
+                        }
+                    }
+                }
+            );
+        }
+    );
 };
 
 // High Contrast
@@ -250,5 +342,6 @@ document.getElementById("reset").onclick = function () {
     console.log("Reset clicked");
     const fontSelect = document.getElementById("fontSelect");
     if (fontSelect) fontSelect.value = "default";
+    updateSliderUI("100%");
     sendMessage("reset");
 };

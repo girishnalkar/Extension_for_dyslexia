@@ -44,14 +44,6 @@
         <section class="control-card">
             <h3 class="card-title">Visual Controls</h3>
             <div class="controls-grid">
-                <button id="increaseFont" class="btn-control">
-                    <span class="btn-icon">A+</span>
-                    <span class="btn-lbl">Font Up</span>
-                </button>
-                <button id="decreaseFont" class="btn-control">
-                    <span class="btn-icon">A-</span>
-                    <span class="btn-lbl">Font Down</span>
-                </button>
                 <button id="contrast" class="btn-control">
                     <span class="btn-icon">🌗</span>
                     <span class="btn-lbl">Contrast</span>
@@ -60,6 +52,25 @@
                     <span class="btn-icon">👁️</span>
                     <span class="btn-lbl">Focus</span>
                 </button>
+            </div>
+            
+            <div class="font-size-container">
+                <div class="font-size-header">
+                    <span class="control-sub-title">Font Size</span>
+                    <span id="fontSizeVal" class="font-size-badge">100%</span>
+                </div>
+                <div class="font-size-slider-row">
+                    <button id="decreaseFont" class="btn-size-step" title="Decrease Font Size">A-</button>
+                    <div class="slider-wrapper">
+                        <input type="range" id="fontSizeSlider" min="0" max="9" value="4" step="1" class="modern-range-slider">
+                    </div>
+                    <button id="increaseFont" class="btn-size-step" title="Increase Font Size">A+</button>
+                </div>
+                <div class="slider-marks">
+                    <span>20%</span>
+                    <span>100%</span>
+                    <span>200%</span>
+                </div>
             </div>
         </section>
 

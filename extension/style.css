@@ -1,80 +1,4 @@
 /* =========================================================
-   ACCESSIBLE READER - STYLE.CSS
-   ========================================================= */
-
-
-/* =========================================================
-   1. LEXEND FONT
-   ========================================================= */
-
-@font-face {
-    font-family: "Lexend";
-    font-style: normal;
-    font-weight: 400;
-    src: url("fonts/lexend-regular.ttf") format("truetype");
-}
-
-@font-face {
-    font-family: "Lexend";
-    font-style: normal;
-    font-weight: 700;
-    src: url("fonts/lexend-bold.ttf") format("truetype");
-}
-
-
-/* =========================================================
-   2. OPEN DYSLEXIC FONT
-   ========================================================= */
-
-@font-face {
-    font-family: "Open-Dyslexic";
-    font-style: normal;
-    font-weight: 400;
-    src: url("fonts/OpenDyslexic-Regular.otf") format("opentype");
-}
-
-@font-face {
-    font-family: "Open-Dyslexic";
-    font-style: normal;
-    font-weight: 700;
-    src: url("fonts/OpenDyslexic-Bold.otf") format("opentype");
-}
-
-@font-face {
-    font-family: "Open-Dyslexic";
-    font-style: italic;
-    font-weight: 400;
-    src: url("fonts/OpenDyslexic-Italic.otf") format("opentype");
-}
-
-@font-face {
-    font-family: "Open-Dyslexic";
-    font-style: italic;
-    font-weight: 700;
-    src: url("fonts/OpenDyslexic-BoldItalic.otf") format("opentype");
-}
-
-
-/* =========================================================
-   3. ATKINSON HYPERLEGIBLE FONT
-   ========================================================= */
-
-@font-face {
-    font-family: "Atkinson Hyperlegible";
-    font-style: normal;
-    font-weight: 400;
-    src: url("fonts/atkinson-regular.ttf") format("truetype");
-}
-
-@font-face {
-    font-family: "Atkinson Hyperlegible";
-    font-style: normal;
-    font-weight: 700;
-    src: url("fonts/atkinson-bold.ttf") format("truetype");
-}
-
-
-/* =========================================================
    4. FONT SELECTION
    ========================================================= */
 
@@ -90,7 +14,7 @@
 
 .accessible-font-opendyslexic,
 .accessible-font-opendyslexic * {
-    font-family: "Open-Dyslexic", sans-serif !important;
+    font-family: "OpenDyslexic", sans-serif !important;
 }
 
 
@@ -137,28 +61,103 @@
 
 
 /* =========================================================
-   6. LARGE FONT / LOW VISION
+   6. FONT SIZE LEVELS / LOW VISION
    ========================================================= */
 
-.accessible-large-font * {
+/* 20% */
+.accessible-font-size-20 {
+    font-size: 20% !important;
+}
+
+/* 40% */
+.accessible-font-size-40 {
+    font-size: 40% !important;
+}
+
+/* 60% */
+.accessible-font-size-60 {
+    font-size: 60% !important;
+}
+
+/* 80% */
+.accessible-font-size-80 {
+    font-size: 80% !important;
+}
+
+/* 100% */
+.accessible-font-size-100 {
+    font-size: 100% !important;
+}
+
+/* 120% */
+.accessible-large-font,
+.accessible-font-size-120 {
     font-size: 120% !important;
 }
 
-
-/* Make headings larger too */
-
-.accessible-large-font h1 {
-    font-size: 2.4em !important;
+/* 140% */
+.accessible-font-size-140 {
+    font-size: 140% !important;
 }
 
-.accessible-large-font h2 {
-    font-size: 2em !important;
+/* 160% */
+.accessible-font-size-160 {
+    font-size: 160% !important;
 }
 
-.accessible-large-font h3 {
-    font-size: 1.7em !important;
+/* 180% */
+.accessible-font-size-180 {
+    font-size: 180% !important;
 }
 
+/* 200% */
+.accessible-font-size-200 {
+    font-size: 200% !important;
+}
+
+/* Keep controls readable */
+.accessible-font-size-20 input,
+.accessible-font-size-20 textarea,
+.accessible-font-size-20 select,
+.accessible-font-size-20 button,
+.accessible-font-size-40 input,
+.accessible-font-size-40 textarea,
+.accessible-font-size-40 select,
+.accessible-font-size-40 button,
+.accessible-font-size-60 input,
+.accessible-font-size-60 textarea,
+.accessible-font-size-60 select,
+.accessible-font-size-60 button,
+.accessible-font-size-80 input,
+.accessible-font-size-80 textarea,
+.accessible-font-size-80 select,
+.accessible-font-size-80 button,
+.accessible-font-size-100 input,
+.accessible-font-size-100 textarea,
+.accessible-font-size-100 select,
+.accessible-font-size-100 button,
+.accessible-font-size-120 input,
+.accessible-font-size-120 textarea,
+.accessible-font-size-120 select,
+.accessible-font-size-120 button,
+.accessible-font-size-140 input,
+.accessible-font-size-140 textarea,
+.accessible-font-size-140 select,
+.accessible-font-size-140 button,
+.accessible-font-size-160 input,
+.accessible-font-size-160 textarea,
+.accessible-font-size-160 select,
+.accessible-font-size-160 button,
+.accessible-font-size-180 input,
+.accessible-font-size-180 textarea,
+.accessible-font-size-180 select,
+.accessible-font-size-180 button,
+.accessible-font-size-200 input,
+.accessible-font-size-200 textarea,
+.accessible-font-size-200 select,
+.accessible-font-size-200 button {
+    font-size: inherit !important;
+}
 
 /* =========================================================
    7. HIGH CONTRAST MODE

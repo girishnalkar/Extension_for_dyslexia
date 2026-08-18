@@ -11,96 +11,126 @@ const hasStorage =
 
 
 // ============================================================
-// LOAD ACCESSIBILITY FONTS
+// FONT SIZE CONFIGURATION
 // ============================================================
 
-async function loadAccessibilityFonts() {
+const FONT_SIZE_LEVELS = ["20%", "40%", "60%", "80%", "100%", "120%", "140%", "160%", "180%", "200%"];
 
-    try {
+function getActiveFontSize() {
+    const classes = Array.from(document.body.classList);
+    const sizeClass = classes.find(c => c.startsWith("accessible-font-size-"));
+    if (sizeClass) {
+        return sizeClass.replace("accessible-font-size-", "") + "%";
+    }
+    if (document.body.classList.contains("accessible-large-font")) {
+        return "120%";
+    }
+    return "100%";
+}
 
-        // OpenDyslexic Regular
-        const openDyslexicRegular = new FontFace(
-            "OpenDyslexic",
-            `url("${chrome.runtime.getURL(
-                "fonts/OpenDyslexic-Regular.otf"
-            )}")`,
-            {
-                weight: "400",
-                style: "normal"
-            }
-        );
+function applyFontSize(fontSize) {
+    document.body.classList.remove(
+        "accessible-large-font",
+        "accessible-font-size-20",
+        "accessible-font-size-40",
+        "accessible-font-size-60",
+        "accessible-font-size-80",
+        "accessible-font-size-120",
+        "accessible-font-size-140",
+        "accessible-font-size-160",
+        "accessible-font-size-180",
+        "accessible-font-size-200"
+    );
 
-
-        // OpenDyslexic Bold
-        const openDyslexicBold = new FontFace(
-            "OpenDyslexic",
-            `url("${chrome.runtime.getURL(
-                "fonts/OpenDyslexic-Bold.otf"
-            )}")`,
-            {
-                weight: "700",
-                style: "normal"
-            }
-        );
-
-
-        // OpenDyslexic Italic
-        const openDyslexicItalic = new FontFace(
-            "OpenDyslexic",
-            `url("${chrome.runtime.getURL(
-                "fonts/OpenDyslexic-Italic.otf"
-            )}")`,
-            {
-                weight: "400",
-                style: "italic"
-            }
-        );
-
-
-        // OpenDyslexic Bold Italic
-        const openDyslexicBoldItalic = new FontFace(
-            "OpenDyslexic",
-            `url("${chrome.runtime.getURL(
-                "fonts/OpenDyslexic-BoldItalic.otf"
-            )}")`,
-            {
-                weight: "700",
-                style: "italic"
-            }
-        );
-
-
-        // Load all fonts
-        await openDyslexicRegular.load();
-        await openDyslexicBold.load();
-        await openDyslexicItalic.load();
-        await openDyslexicBoldItalic.load();
-
-
-        // Add fonts to document
-        document.fonts.add(openDyslexicRegular);
-        document.fonts.add(openDyslexicBold);
-        document.fonts.add(openDyslexicItalic);
-        document.fonts.add(openDyslexicBoldItalic);
-
-
-        console.log("OpenDyslexic fonts loaded successfully");
-
-
-    } catch (error) {
-
-        console.error(
-            "Failed to load OpenDyslexic fonts:",
-            error
-        );
-
+    if (fontSize && fontSize !== "100%") {
+        const sizeNum = fontSize.replace("%", "");
+        document.body.classList.add("accessible-font-size-" + sizeNum);
+        if (fontSize === "120%") {
+            document.body.classList.add("accessible-large-font");
+        }
     }
 }
 
 
-// Load fonts immediately
-loadAccessibilityFonts();
+// ============================================================
+// LOAD ACCESSIBILITY FONTS
+// ============================================================
 
+async function loadAccessibilityFonts() {
+    try {
+        const fonts = [
+            {
+                family: "Lexend",
+                url: chrome.runtime.getURL("fonts/lexend-regular.ttf"),
+                weight: "400",
+                style: "normal"
+            },
+            {
+                family: "Lexend",
+                url: chrome.runtime.getURL("fonts/lexend-bold.ttf"),
+                weight: "700",
+                style: "normal"
+            },
+            {
+                family: "Atkinson Hyperlegible",
+                url: chrome.runtime.getURL("fonts/atkinson-regular.ttf"),
+                weight: "400",
+                style: "normal"
+            },
+            {
+                family: "Atkinson Hyperlegible",
+                url: chrome.runtime.getURL("fonts/atkinson-bold.ttf"),
+                weight: "700",
+                style: "normal"
+            },
+            {
+                family: "OpenDyslexic",
+                url: chrome.runtime.getURL("fonts/OpenDyslexic-Regular.otf"),
+                weight: "400",
+                style: "normal"
+            },
+            {
+                family: "OpenDyslexic",
+                url: chrome.runtime.getURL("fonts/OpenDyslexic-Bold.otf"),
+                weight: "700",
+                style: "normal"
+            },
+            {
+                family: "OpenDyslexic",
+                url: chrome.runtime.getURL("fonts/OpenDyslexic-Italic.otf"),
+                weight: "400",
+                style: "italic"
+            },
+            {
+                family: "OpenDyslexic",
+                url: chrome.runtime.getURL("fonts/OpenDyslexic-BoldItalic.otf"),
+                weight: "700",
+                style: "italic"
+            }
+        ];
+
+        for (const f of fonts) {
+            const font = new FontFace(
+                f.family,
+                `url(${f.url})`,
+                {
+                    weight: f.weight,
+                    style: f.style
+                }
+            );
+
+            await font.load();
+            document.fonts.add(font);
+        }
+
+        console.log("All accessibility fonts loaded");
+    }
+    catch (err) {
+        console.error("Font loading failed:", err);
+    }
+}
+
+loadAccessibilityFonts();
 
 // ============================================================
 // SAVE STATE
@@ -152,14 +182,14 @@ function saveState() {
     }
 
 
+    const currentSize = getActiveFontSize();
     const state = {
 
         selectedFont: font,
 
-        largeFont:
-            document.body.classList.contains(
-                "accessible-large-font"
-            ),
+        fontSize: currentSize,
+
+        largeFont: currentSize !== "100%" && currentSize !== "80%" && currentSize !== "60%" && currentSize !== "40%" && currentSize !== "20%",
 
         highContrast:
             document.body.classList.contains(
@@ -208,6 +238,7 @@ function loadState() {
         chrome.storage.sync.get(
             [
                 "selectedFont",
+                "fontSize",
                 "largeFont",
                 "highContrast",
                 "focusMode",
@@ -310,24 +341,14 @@ function applyLoadedState(items) {
 
 
     // --------------------------------------------------------
-    // LARGE FONT
+    // FONT SIZE
     // --------------------------------------------------------
 
-    if (items.largeFont) {
-
-        document.body.classList.add(
-            "accessible-large-font"
-        );
-
+    let fontSize = items.fontSize;
+    if (!fontSize) {
+        fontSize = items.largeFont ? "120%" : "100%";
     }
-
-    else {
-
-        document.body.classList.remove(
-            "accessible-large-font"
-        );
-
-    }
+    applyFontSize(fontSize);
 
 
     // --------------------------------------------------------
@@ -424,14 +445,19 @@ chrome.runtime.onMessage.addListener(
             request.action === "increaseFont"
         ) {
 
-            document.body.classList.add(
-                "accessible-large-font"
-            );
-
-            saveState();
+            const currentSize = getActiveFontSize();
+            let currentIndex = FONT_SIZE_LEVELS.indexOf(currentSize);
+            if (currentIndex === -1) currentIndex = 4; // default to 100%
+            
+            if (currentIndex < FONT_SIZE_LEVELS.length - 1) {
+                const newSize = FONT_SIZE_LEVELS[currentIndex + 1];
+                applyFontSize(newSize);
+                saveState();
+            }
 
             sendResponse({
-                status: "success"
+                status: "success",
+                fontSize: getActiveFontSize()
             });
 
         }
@@ -445,14 +471,40 @@ chrome.runtime.onMessage.addListener(
             request.action === "decreaseFont"
         ) {
 
-            document.body.classList.remove(
-                "accessible-large-font"
-            );
-
-            saveState();
+            const currentSize = getActiveFontSize();
+            let currentIndex = FONT_SIZE_LEVELS.indexOf(currentSize);
+            if (currentIndex === -1) currentIndex = 4; // default to 100%
+            
+            if (currentIndex > 0) {
+                const newSize = FONT_SIZE_LEVELS[currentIndex - 1];
+                applyFontSize(newSize);
+                saveState();
+            }
 
             sendResponse({
-                status: "success"
+                status: "success",
+                fontSize: getActiveFontSize()
+            });
+
+        }
+
+
+        // ====================================================
+        // SET FONT SIZE
+        // ====================================================
+
+        else if (
+            request.action === "setFontSize"
+        ) {
+
+            if (request.fontSize) {
+                applyFontSize(request.fontSize);
+                saveState();
+            }
+
+            sendResponse({
+                status: "success",
+                fontSize: getActiveFontSize()
             });
 
         }
@@ -775,6 +827,24 @@ chrome.runtime.onMessage.addListener(
             document.body.classList.remove(
 
                 "accessible-large-font",
+
+                "accessible-font-size-20",
+
+                "accessible-font-size-40",
+
+                "accessible-font-size-60",
+
+                "accessible-font-size-80",
+
+                "accessible-font-size-120",
+
+                "accessible-font-size-140",
+
+                "accessible-font-size-160",
+
+                "accessible-font-size-180",
+
+                "accessible-font-size-200",
 
                 "accessible-high-contrast",
 
