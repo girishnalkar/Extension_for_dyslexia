@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Accessible Reader</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <span class="logo-icon">✨</span>
+            <h1>Accessible Reader</h1>
+        </header>
+
+        <!-- Reading Controls Card -->
+        <section class="control-card reading-card">
+            <h3 class="card-title">Read Aloud</h3>
+            <button id="read" class="btn-main-read">
+                <span class="icon" id="read-icon">🔊</span>
+                <span class="text" id="read-text">Read Page</span>
+            </button>
+            <div class="reading-controls-secondary" id="secondary-controls">
+                <button id="btn-pause-resume" class="btn-secondary" disabled>
+                    <span class="icon" id="pause-resume-icon">⏸️</span>
+                    <span class="text" id="pause-resume-text">Pause</span>
+                </button>
+                <button id="btn-stop" class="btn-secondary" disabled>
+                    <span class="icon">⏹️</span>
+                    <span class="text">Stop</span>
+                </button>
+                <button id="btn-restart" class="btn-secondary" disabled>
+                    <span class="icon">🔄</span>
+                    <span class="text">Restart</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Visual Customizations Card -->
+        <section class="control-card">
+            <h3 class="card-title">Visual Controls</h3>
+            <div class="controls-grid">
+                <button id="increaseFont" class="btn-control">
+                    <span class="btn-icon">A+</span>
+                    <span class="btn-lbl">Font Up</span>
+                </button>
+                <button id="decreaseFont" class="btn-control">
+                    <span class="btn-icon">A-</span>
+                    <span class="btn-lbl">Font Down</span>
+                </button>
+                <button id="contrast" class="btn-control">
+                    <span class="btn-icon">🌗</span>
+                    <span class="btn-lbl">Contrast</span>
+                </button>
+                <button id="focus" class="btn-control">
+                    <span class="btn-icon">👁️</span>
+                    <span class="btn-lbl">Focus</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Typography Card -->
+        <section class="control-card">
+            <h3 class="card-title">Typography</h3>
+            <div class="profile-row">
+                <select id="fontSelect">
+                    <option value="default">Default Font</option>
+                    <option value="lexend">Lexend (General Purpose)</option>
+                    <option value="opendyslexic">OpenDyslexic (Dyslexia Friendly)</option>
+                    <option value="atkinson">Atkinson Hyperlegible (Distinction)</option>
+                    <option value="verdana">Verdana (Clear Sans-Serif)</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Footer / Reset -->
+        <footer class="app-footer">
+            <button id="reset" class="btn-reset">Reset All Settings</button>
+        </footer>
+    </div>
+    <script src="popup.js"></script>
+</body>
+
+</html>

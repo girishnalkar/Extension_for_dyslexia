@@ -1,0 +1,276 @@
+/* =========================================================
+   ACCESSIBLE READER - STYLE.CSS
+   ========================================================= */
+
+
+/* =========================================================
+   1. LEXEND FONT
+   ========================================================= */
+
+@font-face {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 400;
+    src: url("fonts/lexend-regular.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Lexend";
+    font-style: normal;
+    font-weight: 700;
+    src: url("fonts/lexend-bold.ttf") format("truetype");
+}
+
+
+/* =========================================================
+   2. OPEN DYSLEXIC FONT
+   ========================================================= */
+
+@font-face {
+    font-family: "Open-Dyslexic";
+    font-style: normal;
+    font-weight: 400;
+    src: url("fonts/OpenDyslexic-Regular.otf") format("opentype");
+}
+
+@font-face {
+    font-family: "Open-Dyslexic";
+    font-style: normal;
+    font-weight: 700;
+    src: url("fonts/OpenDyslexic-Bold.otf") format("opentype");
+}
+
+@font-face {
+    font-family: "Open-Dyslexic";
+    font-style: italic;
+    font-weight: 400;
+    src: url("fonts/OpenDyslexic-Italic.otf") format("opentype");
+}
+
+@font-face {
+    font-family: "Open-Dyslexic";
+    font-style: italic;
+    font-weight: 700;
+    src: url("fonts/OpenDyslexic-BoldItalic.otf") format("opentype");
+}
+
+
+/* =========================================================
+   3. ATKINSON HYPERLEGIBLE FONT
+   ========================================================= */
+
+@font-face {
+    font-family: "Atkinson Hyperlegible";
+    font-style: normal;
+    font-weight: 400;
+    src: url("fonts/atkinson-regular.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Atkinson Hyperlegible";
+    font-style: normal;
+    font-weight: 700;
+    src: url("fonts/atkinson-bold.ttf") format("truetype");
+}
+
+
+/* =========================================================
+   4. FONT SELECTION
+   ========================================================= */
+
+/* Lexend */
+
+.accessible-font-lexend,
+.accessible-font-lexend * {
+    font-family: "Lexend", sans-serif !important;
+}
+
+
+/* OpenDyslexic */
+
+.accessible-font-opendyslexic,
+.accessible-font-opendyslexic * {
+    font-family: "Open-Dyslexic", sans-serif !important;
+}
+
+
+/* Atkinson Hyperlegible */
+
+.accessible-font-atkinson,
+.accessible-font-atkinson * {
+    font-family: "Atkinson Hyperlegible", sans-serif !important;
+}
+
+
+/* Verdana */
+
+.accessible-font-verdana,
+.accessible-font-verdana * {
+    font-family: Verdana, Geneva, sans-serif !important;
+}
+
+
+/* =========================================================
+   5. DYSLEXIA READABILITY MODE
+   ========================================================= */
+
+.accessible-dyslexia {
+    letter-spacing: 0.08em !important;
+    word-spacing: 0.15em !important;
+    line-height: 1.8 !important;
+}
+
+
+/* Improve paragraph readability */
+
+.accessible-dyslexia p {
+    margin-bottom: 20px !important;
+}
+
+
+/* Lists */
+
+.accessible-dyslexia li {
+    margin-bottom: 8px !important;
+    line-height: 1.8 !important;
+}
+
+
+/* =========================================================
+   6. LARGE FONT / LOW VISION
+   ========================================================= */
+
+.accessible-large-font * {
+    font-size: 120% !important;
+}
+
+
+/* Make headings larger too */
+
+.accessible-large-font h1 {
+    font-size: 2.4em !important;
+}
+
+.accessible-large-font h2 {
+    font-size: 2em !important;
+}
+
+.accessible-large-font h3 {
+    font-size: 1.7em !important;
+}
+
+
+/* =========================================================
+   7. HIGH CONTRAST MODE
+   ========================================================= */
+
+.accessible-high-contrast {
+    background: #000000 !important;
+    color: #ffffff !important;
+}
+
+.accessible-high-contrast * {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+}
+
+
+/* Links */
+
+.accessible-high-contrast a {
+    color: #ffff00 !important;
+}
+
+
+/* Buttons */
+
+.accessible-high-contrast button {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffffff !important;
+}
+
+
+/* Inputs */
+
+.accessible-high-contrast input,
+.accessible-high-contrast textarea,
+.accessible-high-contrast select {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffffff !important;
+}
+
+
+/* =========================================================
+   8. FOCUS MODE - ADHD
+   ========================================================= */
+
+.accessible-focus p {
+    max-width: 750px !important;
+    margin: 20px auto !important;
+    line-height: 1.8 !important;
+}
+
+
+/* Make paragraphs easier to follow */
+
+.accessible-focus article,
+.accessible-focus main {
+    line-height: 1.8 !important;
+}
+
+
+/* Reduce very wide text */
+
+.accessible-focus {
+    word-spacing: 0.05em;
+}
+
+
+/* =========================================================
+   9. COMBINATION:
+      OPEN DYSLEXIC + DYSLEXIA MODE
+   ========================================================= */
+
+.accessible-font-opendyslexic.accessible-dyslexia,
+.accessible-font-opendyslexic.accessible-dyslexia * {
+    font-family: "Open-Dyslexic", sans-serif !important;
+}
+
+
+/* =========================================================
+   10. COMBINATION:
+       LEXEND + DYSLEXIA MODE
+   ========================================================= */
+
+.accessible-font-lexend.accessible-dyslexia,
+.accessible-font-lexend.accessible-dyslexia * {
+    font-family: "Lexend", sans-serif !important;
+}
+
+
+/* =========================================================
+   11. COMBINATION:
+       ATKINSON + DYSLEXIA MODE
+   ========================================================= */
+
+.accessible-font-atkinson.accessible-dyslexia,
+.accessible-font-atkinson.accessible-dyslexia * {
+    font-family: "Atkinson Hyperlegible", sans-serif !important;
+}
+
+
+/* =========================================================
+   12. TEXT SELECTION
+   ========================================================= */
+
+.accessible-dyslexia ::selection {
+    background: #ffff00 !important;
+    color: #000000 !important;
+}
+
+
+/* =========================================================
+   END OF ACCESSIBLE READER CSS
+   ========================================================= */
